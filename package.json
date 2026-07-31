@@ -1,0 +1,30 @@
+{
+  "name": "cham",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @cham/client --filter @cham/server dev",
+    "dev:client": "pnpm --filter @cham/client dev",
+    "dev:server": "pnpm --filter @cham/server dev",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm --filter @cham/shared build && pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "build": "pnpm --filter @cham/shared build && pnpm --filter @cham/client build && pnpm --filter @cham/server build",
+    "smoke": "node scripts/smoke-test.mjs",
+    "load:test": "node scripts/load-test.mjs",
+    "production:check": "node scripts/production-check.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.32.0",
+    "eslint": "^9.32.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.38.0"
+  }
+}

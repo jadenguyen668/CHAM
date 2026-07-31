@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: cham
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /ready
+    maxShutdownDelaySeconds: 10
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: STATIC_DIR
+        value: /app/apps/client/dist
